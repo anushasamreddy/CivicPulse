@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicPulse | Community Issue Resolution</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .role-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .role-option {
+      border: 1px solid #dce4e8;
+      border-radius: 12px;
+      padding: 16px 8px;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      color: #243746;
+      font: inherit;
+      transition: 0.2s ease;
+    }
+
+    .role-option:hover,
+    .role-option:focus-visible {
+      border-color: #16866a;
+      background: #f0faf6;
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .role-option .role-icon {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .role-option strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .role-option small {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #657782;
+    }
+
+    .back-to-roles {
+      display: block;
+      margin: 16px auto 0;
+      border: 0;
+      background: transparent;
+      color: #16866a;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .register-role-options {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .register-role-options label {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .register-role-options input {
+      margin-right: 5px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 420px) {
+      .role-options {
+        gap: 7px;
+      }
+
+      .role-option {
+        padding: 12px 4px;
+      }
+
+      .role-option strong {
+        font-size: 12px;
+      }
+
+      .register-role-options {
+        gap: 5px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home">Civic<span>Pulse</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="login-link" href="#auth" id="navLogin">Login</a>
+      <a class="btn btn-small" href="#auth" id="navRegister">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">YOUR CITY. YOUR VOICE.</div>
+
+        <h1>Make your community <span>better, together.</span></h1>
+
+        <p>
+          Report civic problems, track their progress, and help build
+          cleaner, safer, and better-connected communities.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#auth" id="heroReportIssue">
+            Report an Issue →
+          </a>
+
+          <a class="btn btn-outline" href="#features">
+            Explore Features
+          </a>
+        </div>
+
+        <div class="trust-note">
+          Simple reporting. Transparent progress. Stronger communities.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-circle"></div>
+
+        <div class="issue-card card-one">
+          <div class="issue-icon orange">⌁</div>
+          <div>
+            <strong>Road damage</strong>
+            <small>Complaint submitted</small>
+          </div>
+          <span class="status pending">Reported</span>
+        </div>
+
+        <div class="city-art">
+          <div class="sun"></div>
+          <div class="building building-one"></div>
+          <div class="building building-two"></div>
+          <div class="building building-three"></div>
+          <div class="tree">♣</div>
+          <div class="road"></div>
+          <div class="road-line"></div>
+        </div>
+
+        <div class="issue-card card-two">
+          <div class="issue-icon green">✓</div>
+          <div>
+            <strong>Streetlight repair</strong>
+            <small>Issue status updated</small>
+          </div>
+          <span class="status resolved">Resolved</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="section-heading">
+        <div class="eyebrow">HOW CIVICPULSE HELPS</div>
+        <h2>Small reports. Real change.</h2>
+        <p>
+          One platform to connect citizens and the departments that serve them.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">＋</div>
+          <h3>Report an Issue</h3>
+          <p>
+            Report potholes, garbage, water leakage, and other local problems.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">◎</div>
+          <h3>Track Progress</h3>
+          <p>Follow your complaint from submission to resolution.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Smart Categorization</h3>
+          <p>
+            Use AI-based classification to help route reports to relevant departments.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="auth-section" id="auth">
+
+      <!-- Role selection -->
+      <div class="auth-card" id="roleCard">
+        <div class="eyebrow">WELCOME TO CIVICPULSE</div>
+        <h2>Choose Your Login</h2>
+        <p>Select your role to continue to the appropriate dashboard.</p>
+
+        <div class="role-options">
+          <button type="button" class="role-option" data-role="CITIZEN">
+            <span class="role-icon">👤</span>
+            <strong>Citizen</strong>
+            <small>Report and track issues</small>
+          </button>
+
+          <button type="button" class="role-option" data-role="OFFICER">
+            <span class="role-icon">🛠️</span>
+            <strong>Officer</strong>
+            <small>Manage assigned issues</small>
+          </button>
+
+          <button type="button" class="role-option" data-role="ADMIN">
+            <span class="role-icon">🛡️</span>
+            <strong>Admin</strong>
+            <small>Manage CivicPulse</small>
+          </button>
+        </div>
+
+        <p id="roleMessage" class="message" aria-live="polite"></p>
+      </div>
+
+      <!-- Shared login form -->
+      <div class="auth-card" id="loginCard" hidden>
+        <div class="eyebrow">WELCOME BACK</div>
+        <h2 id="loginHeading">Citizen Login</h2>
+        <p id="loginDescription">
+          Log in to report and track community issues.
+        </p>
+
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input
+            id="loginEmail"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="username"
+            required
+          >
+
+          <label for="loginPassword">Password</label>
+          <input
+            id="loginPassword"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button class="btn full-width" type="submit" id="loginButton">
+            Login
+          </button>
+
+          <p id="loginMessage" class="message" aria-live="polite"></p>
+        </form>
+
+        <p class="switch-auth" id="registerPrompt">
+          New to CivicPulse?
+          <a href="#auth" id="showRegister">Create an account</a>
+        </p>
+
+        <button type="button" class="back-to-roles" id="backToRoles">
+          ← Choose a different role
+        </button>
+      </div>
+
+      <!-- Registration form for all three roles -->
+      <div class="auth-card" id="registerCard" hidden>
+        <div class="eyebrow">JOIN YOUR COMMUNITY</div>
+        <h2 id="registerHeading">Create Your Account</h2>
+        <p id="registerDescription">
+          Choose your role and create your CivicPulse account.
+        </p>
+
+        <form id="registerForm">
+
+          <label>Register as</label>
+          <div class="register-role-options">
+            <label>
+              <input
+                type="radio"
+                name="registerRole"
+                value="CITIZEN"
+                checked
+                required
+              >
+              Citizen
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="registerRole"
+                value="OFFICER"
+                required
+              >
+              Officer
+            </label>
+            <label><input type="radio" name="registerRole" value="ADMIN" required> Admin</label>
+          </div>
+
+          <label for="fullName">Full name</label>
+          <input
+            id="fullName"
+            name="full_name"
+            type="text"
+            placeholder="Your full name"
+            autocomplete="name"
+            required
+          >
+
+          <label for="registerEmail">Email address</label>
+          <input
+            id="registerEmail"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+
+          <div id="officerDepartmentWrap" hidden>
+            <label for="officerDepartment">Officer department</label>
+            <select id="officerDepartment" name="department">
+              <option value="">Choose department</option>
+              <option>Water Supply</option><option>Roads &amp; Potholes</option><option>Electricity</option><option>Street Lighting</option><option>Sanitation &amp; Waste</option>
+            </select>
+          </div>
+
+          <label for="registerPhone">Phone number</label>
+          <input
+            id="registerPhone"
+            name="phone"
+            type="tel"
+            placeholder="Enter your 10-digit phone number"
+            autocomplete="tel"
+            inputmode="numeric"
+            pattern="[0-9]{10}"
+            minlength="10"
+            maxlength="10"
+            required
+          >
+
+          <label for="registerPassword">Password (minimum 8 characters)</label>
+          <input
+            id="registerPassword"
+            name="password"
+            type="password"
+            minlength="8"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            required
+          >
+
+          <button class="btn full-width" type="submit" id="registerButton">
+            Create Account
+          </button>
+
+          <p id="registerMessage" class="message" aria-live="polite"></p>
+        </form>
+
+        <p class="switch-auth">
+          Already registered?
+          <a href="#auth" id="showLogin">Login</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about">
+    <a class="logo" href="#home">Civic<span>Pulse</span></a>
+    <p>Empowering citizens. Improving communities.</p>
+    <small>© 2026 CivicPulse — Community Issue Resolution Platform</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

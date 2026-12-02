@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicPulse | Community Map</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="map-vote.css">
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+</head>
+<body>
+  <header class="cp-topbar">
+    <a href="dashboard.html" class="cp-brand">
+      <span class="cp-logo">C</span>
+      <span>CivicPulse</span>
+    </a>
+    <span class="cp-top-label">Community Issue Hub</span>
+    <a href="report-issue.html" class="cp-report-link">
+      + Report an Issue
+    </a>
+  </header>
+
+  <main class="cp-main">
+    <section class="cp-heading">
+      <div>
+        <p class="cp-eyebrow">YOUR CITY. YOUR VOICE.</p>
+        <h1>Community Issue Map</h1>
+        <p class="cp-subtitle">
+          Explore local problems, support important issues,
+          and help your community get noticed.
+        </p>
+      </div>
+    </section>
+
+    <section class="cp-stats">
+      <article class="cp-stat">
+        <span>Total issues</span>
+        <strong id="totalIssues">0</strong>
+      </article>
+      <article class="cp-stat">
+        <span>Reported</span>
+        <strong id="reportedIssues">0</strong>
+      </article>
+      <article class="cp-stat">
+        <span>In progress</span>
+        <strong id="progressIssues">0</strong>
+      </article>
+      <article class="cp-stat">
+        <span>Resolved</span>
+        <strong id="resolvedIssues">0</strong>
+      </article>
+    </section>
+
+    <section class="cp-workspace">
+      <div class="cp-map-panel">
+        <div class="cp-panel-heading">
+          <div>
+            <h2>Explore the map</h2>
+            <p>Choose a marker to view an issue.</p>
+          </div>
+          <span class="cp-live-label">LIVE DATA</span>
+        </div>
+        <div id="issueMap"></div>
+        <p class="cp-map-note">
+          Map data © OpenStreetMap contributors
+        </p>
+      </div>
+
+      <div class="cp-list-panel">
+        <div class="cp-panel-heading">
+          <div>
+            <h2>Community reports</h2>
+            <p id="resultsLabel">Loading issues...</p>
+          </div>
+        </div>
+
+        <input
+          id="searchIssues"
+          class="cp-input"
+          type="search"
+          placeholder="Search issues or locations..."
+          aria-label="Search issues"
+        >
+
+        <div class="cp-filters">
+          <select id="categoryFilter" class="cp-input">
+            <option value="">All categories</option>
+          </select>
+
+          <select id="statusFilter" class="cp-input">
+            <option value="">All statuses</option>
+            <option value="REPORTED">Reported</option>
+            <option value="ASSIGNED">Assigned</option>
+            <option value="IN_PROGRESS">In progress</option>
+            <option value="RESOLVED">Resolved</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </div>
+
+        <div class="cp-sort-row">
+          <span>Prioritize community needs</span>
+          <select id="sortFilter" class="cp-sort">
+            <option value="votes">Most votes</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+
+        <div id="issueList" class="cp-issue-list">
+          <p class="cp-empty">Loading community reports...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map-vote.js"></script>
+</body>
+</html>

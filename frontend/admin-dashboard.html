@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CivicPulse | Admin Command Center</title><link rel="stylesheet" href="operations.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">Civic<span>Pulse</span></a><div><span>ADMIN COMMAND CENTER</span><button id="logout" class="ghost">Log out</button></div></header>
+<main class="wrap">
+  <section class="hero"><div><p class="eyebrow">CITY OPERATIONS</p><h1>Complaint control center</h1><p>Review SVM department predictions, correct routing, and assign a matching officer.</p></div><button class="primary" id="refresh">Refresh data ↻</button></section>
+  <section class="stats" id="stats"></section>
+  <section class="department-section" aria-labelledby="departmentHeading">
+    <div class="department-section-heading"><div><p class="eyebrow">ADMIN OVERVIEW</p><h2 id="departmentHeading">Department command centers</h2><p>All four departments are grouped here inside the Admin page. Open a block to filter complaints and assign them to a matching officer.</p></div></div>
+    <section class="department-grid" id="departmentGrid" aria-label="Four department command centers">
+      <article class="department-card dept-electricity"><div class="dept-icon">⚡</div><div><h2>Electricity Department</h2><p>Power outages, damaged cables, and electrical hazards.</p><strong id="count-Electricity">0 complaints</strong></div><button type="button" onclick="filterDepartment('Electricity')">View complaints →</button></article>
+      <article class="department-card dept-water"><div class="dept-icon">💧</div><div><h2>Water Supply Department</h2><p>Water leaks, low supply, and pipeline problems.</p><strong id="count-Water Supply">0 complaints</strong></div><button type="button" onclick="filterDepartment('Water Supply')">View complaints →</button></article>
+      <article class="department-card dept-garbage"><div class="dept-icon">♻️</div><div><h2>Garbage Department</h2><p>Uncollected waste, overflowing bins, and sanitation.</p><strong id="count-Sanitation & Waste">0 complaints</strong></div><button type="button" onclick="filterDepartment('Sanitation & Waste')">View complaints →</button></article>
+      <article class="department-card dept-roads"><div class="dept-icon">🛣️</div><div><h2>Road Department</h2><p>Potholes, damaged roads, and unsafe surfaces.</p><strong id="count-Roads & Potholes">0 complaints</strong></div><button type="button" onclick="filterDepartment('Roads & Potholes')">View complaints →</button></article>
+    </section>
+  </section>
+  <section class="panel"><div class="panel-head"><div><h2 id="complaintHeading">All complaints</h2><p>Department suggestions can be reviewed and corrected before assignment.</p></div><div class="search-actions"><input id="search" placeholder="Search complaints…"><button type="button" class="clear-filter" id="clearFilter">Show all</button></div></div><div id="message" role="status"></div><div id="complaints" class="complaints"><p>Loading complaints…</p></div></section>
+</main><script src="operations-admin.js"></script>
+</body></html>

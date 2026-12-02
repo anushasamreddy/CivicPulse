@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicPulse | My Issues</title>
+  <link rel="stylesheet" href="dashboard.css">
+
+  <style>
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .page-heading h1 {
+      color: #173b70;
+      margin-bottom: 8px;
+    }
+
+    .page-heading p {
+      color: #74839b;
+      margin-top: 0;
+    }
+
+    .issues-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .issues-toolbar input,
+    .issues-toolbar select {
+      padding: 11px 13px;
+      border: 1px solid #e5ebf3;
+      border-radius: 9px;
+      background: white;
+      color: #263b59;
+      font: inherit;
+      min-width: 160px;
+    }
+
+    .issues-toolbar input {
+      flex: 1;
+    }
+
+    .action-btn {
+      display: inline-block;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 9px;
+      background: #1769df;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+    }
+
+    .action-btn.secondary {
+      background: #eaf1fb;
+      color: #173b70;
+    }
+
+    #issuesMessage {
+      margin: 12px 0;
+      color: #526580;
+    }
+
+    .issues-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .issue-card {
+      background: white;
+      border: 1px solid #e5ebf3;
+      border-left: 4px solid #1769df;
+      border-radius: 13px;
+      padding: 20px;
+      overflow-wrap: anywhere;
+      box-shadow: 0 4px 14px #173b7008;
+    }
+
+    .issue-card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: #173b70;
+    }
+
+    .issue-card p {
+      color: #526580;
+      line-height: 1.6;
+      margin: 7px 0;
+    }
+
+    .issue-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff2d6;
+      color: #875900;
+    }
+
+    .status-badge.resolved {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-badge.in-progress {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .status-badge.rejected {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-badge.assigned {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .empty-state {
+      background: white;
+      border: 1px dashed #cbd6e5;
+      border-radius: 14px;
+      padding: 42px 20px;
+      text-align: center;
+    }
+
+    .empty-state .empty-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h2 {
+      color: #173b70;
+    }
+
+    .empty-state p {
+      color: #74839b;
+      margin-bottom: 20px;
+    }
+
+    .page-footer {
+      margin-top: 32px;
+      padding: 18px 0;
+      color: #74839b;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .issue-card {
+        padding: 16px;
+      }
+
+      .issues-toolbar input,
+      .issues-toolbar select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>CivicPulse</h2>
+      <p>Community Issue Resolution</p>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="map-vote.html">🗺️ Map &amp; Vote</a>
+      <a href="report-issue.html">➕ Report an Issue</a>
+      <a href="my-issues.html" class="active">📋 My Issues</a>
+    </nav>
+
+    <div class="sidebar-note">
+      <p>Track the progress of the community issues you have reported.</p>
+    </div>
+
+    <button type="button" id="logoutBtn" class="logout-btn">↪ Logout</button>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-heading">
+      <div>
+        <h1>My Issues 📋</h1>
+        <p>View and track the community issues you have reported.</p>
+      </div>
+
+      <a href="report-issue.html" class="action-btn">+ Report an Issue</a>
+    </header>
+
+    <section aria-label="Filter reported issues">
+      <div class="issues-toolbar">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search by title, location or description..."
+          aria-label="Search your issues"
+        >
+
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="ALL">All statuses</option>
+          <option value="REPORTED">Reported</option>
+          <option value="ASSIGNED">Assigned</option>
+          <option value="IN_PROGRESS">In Progress</option>
+          <option value="RESOLVED">Resolved</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+
+        <button type="button" id="refreshBtn" class="action-btn secondary">
+          ↻ Refresh
+        </button>
+      </div>
+    </section>
+
+    <p id="issuesMessage" role="status" aria-live="polite">
+      Loading your issues...
+    </p>
+
+    <section
+      id="issuesList"
+      class="issues-list"
+      aria-label="Your reported issues"
+    ></section>
+
+    <footer class="page-footer">
+      <p>© 2026 CivicPulse — Building better communities together.</p>
+    </footer>
+  </main>
+
+  <script>
+    const API_URL = "/api/issues/my-issues";
+
+    const token = sessionStorage.getItem("civicpulseToken");
+    let user = null;
+    let allIssues = [];
+
+    try {
+      user = JSON.parse(sessionStorage.getItem("civicpulseUser"));
+    } catch (error) {
+      user = null;
+    }
+
+    const issuesList = document.getElementById("issuesList");
+    const issuesMessage = document.getElementById("issuesMessage");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+
+    // Check login session.
+    if (!token || !user) {
+      window.location.replace("index.html");
+    }
+
+    // Format status for display.
+    function formatStatus(status) {
+      return (status || "REPORTED")
+        .replaceAll("_", " ")
+        .toLowerCase()
+        .replace(/\b\w/g, character => character.toUpperCase());
+    }
+
+    // Create a status badge.
+    function getStatusClass(status) {
+      switch (status) {
+        case "RESOLVED":
+          return "resolved";
+        case "IN_PROGRESS":
+          return "in-progress";
+        case "REJECTED":
+          return "rejected";
+        case "ASSIGNED":
+          return "assigned";
+        default:
+          return "";
+      }
+    }
+
+    // Display a message when there are no matching issues.
+    function showEmptyState(title, description) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+
+      const icon = document.createElement("div");
+      icon.className = "empty-icon";
+      icon.textContent = "📭";
+
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = description;
+
+      const link = document.createElement("a");
+      link.href = "report-issue.html";
+      link.className = "action-btn";
+      link.textContent = "Report an Issue";
+
+      empty.append(icon, heading, paragraph, link);
+      issuesList.appendChild(empty);
+    }
+
+    // Render issue cards safely.
+    function renderIssues() {
+      issuesList.replaceChildren();
+
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const selectedStatus = statusFilter.value;
+
+      const filteredIssues = allIssues.filter(issue => {
+        const searchableText = [
+          issue.title,
+          issue.description,
+          issue.location,
+          issue.category_name
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchableText.includes(searchTerm);
+        const matchesStatus =
+          selectedStatus === "ALL" || issue.status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+      });
+
+      if (filteredIssues.length === 0) {
+        if (allIssues.length === 0) {
+          showEmptyState(
+            "No issues reported yet",
+            "You have not reported any community issues. Report your first issue to get started."
+          );
+        } else {
+          showEmptyState(
+            "No matching issues found",
+            "Try changing your search text or status filter."
+          );
+        }
+
+        issuesMessage.textContent = "";
+        return;
+      }
+
+      issuesMessage.textContent =
+        `Showing ${filteredIssues.length} of ${allIssues.length} reported issue(s).`;
+
+      filteredIssues.forEach(issue => {
+        const card = document.createElement("article");
+        card.className = "issue-card";
+
+        const top = document.createElement("div");
+        top.className = "issue-top";
+
+        const heading = document.createElement("h2");
+        heading.textContent = issue.title || "Untitled Issue";
+
+        const badge = document.createElement("span");
+        badge.className = `status-badge ${getStatusClass(issue.status)}`;
+        badge.textContent = formatStatus(issue.status);
+
+        top.append(heading, badge);
+
+        const category = document.createElement("p");
+        category.textContent =
+          "Category: " + (issue.category_name || "Unknown");
+
+        const location = document.createElement("p");
+        location.textContent =
+          "Location: " + (issue.location || "Not provided");
+
+        const description = document.createElement("p");
+        description.textContent =
+          "Description: " + (issue.description || "Not provided");
+
+        const id = document.createElement("p");
+        id.textContent = "Issue ID: " + issue.issue_id;
+
+        card.append(top, category, location, description, id);
+        issuesList.appendChild(card);
+      });
+    }
+
+    // Fetch only the logged-in citizen's issues.
+    async function loadMyIssues() {
+      if (!token || !user) return;
+
+      issuesMessage.textContent = "Loading your issues...";
+      issuesList.replaceChildren();
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401 || response.status === 403) {
+          sessionStorage.removeItem("civicpulseToken");
+          sessionStorage.removeItem("civicpulseUser");
+          window.location.replace("index.html");
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(data.message || "Unable to load your issues.");
+        }
+
+        allIssues = Array.isArray(data.issues) ? data.issues : [];
+        renderIssues();
+      } catch (error) {
+        console.error("My Issues error:", error);
+        issuesList.replaceChildren();
+        issuesMessage.textContent =
+          error.message || "Unable to connect to the server. Please try again.";
+      }
+    }
+
+    searchInput.addEventListener("input", renderIssues);
+    statusFilter.addEventListener("change", renderIssues);
+    document.getElementById("refreshBtn").addEventListener("click", loadMyIssues);
+
+    // Logout.
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+      sessionStorage.removeItem("civicpulseToken");
+      sessionStorage.removeItem("civicpulseUser");
+      window.location.replace("index.html");
+    });
+
+    loadMyIssues();
+  </script>
+</body>
+</html>

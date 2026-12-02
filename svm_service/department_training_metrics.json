@@ -1,0 +1,60 @@
+{
+  "dataset": "civicpulse_original_complaints_dataset.csv",
+  "target_source_column": "category_title mapped to CivicPulse department",
+  "rows_used": 13653,
+  "departments": [
+    "Electricity",
+    "Roads & Potholes",
+    "Sanitation & Waste",
+    "Street Lighting",
+    "Water Supply"
+  ],
+  "holdout_size": 2731,
+  "holdout_accuracy": 0.9055,
+  "classification_report": {
+    "Electricity": {
+      "precision": 0.78,
+      "recall": 0.8125,
+      "f1-score": 0.7959183673469388,
+      "support": 48.0
+    },
+    "Roads & Potholes": {
+      "precision": 0.8939984411535464,
+      "recall": 0.928744939271255,
+      "f1-score": 0.9110405083399523,
+      "support": 1235.0
+    },
+    "Sanitation & Waste": {
+      "precision": 0.9165876777251185,
+      "recall": 0.8953703703703704,
+      "f1-score": 0.9058548009367682,
+      "support": 1080.0
+    },
+    "Street Lighting": {
+      "precision": 0.959409594095941,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.9106830122591943,
+      "support": 300.0
+    },
+    "Water Supply": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8823529411764706,
+      "f1-score": 0.8571428571428571,
+      "support": 68.0
+    },
+    "accuracy": 0.9055291102160381,
+    "macro avg": {
+      "precision": 0.8766658092615879,
+      "recall": 0.8771269834969525,
+      "f1-score": 0.876127909205142,
+      "support": 2731.0
+    },
+    "weighted avg": {
+      "precision": 0.9066028237507165,
+      "recall": 0.9055291102160381,
+      "f1-score": 0.9055851015773257,
+      "support": 2731.0
+    }
+  },
+  "note": "Random stratified 80/20 holdout. Category-to-department mapping is heuristic; validate against independently labeled complaints before operational use."
+}

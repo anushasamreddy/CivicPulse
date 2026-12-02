@@ -1,0 +1,377 @@
+
+:root {
+  --cp-navy: #132b46;
+  --cp-blue: #2463eb;
+  --cp-teal: #0f9d91;
+  --cp-muted: #68778b;
+  --cp-border: #e3eaf2;
+  --cp-bg: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cp-bg);
+  color: var(--cp-navy);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.cp-topbar {
+  min-height: 72px;
+  padding: 14px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--cp-border);
+}
+
+.cp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cp-navy);
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.cp-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--cp-blue);
+  color: #fff;
+}
+
+.cp-top-label {
+  color: var(--cp-muted);
+  font-size: 13px;
+}
+
+.cp-report-link {
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: var(--cp-blue);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cp-main {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 5%;
+}
+
+.cp-heading {
+  margin-bottom: 24px;
+}
+
+.cp-eyebrow {
+  margin: 0 0 8px;
+  color: var(--cp-teal);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.cp-heading h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -1px;
+}
+
+.cp-subtitle {
+  margin: 10px 0 0;
+  color: var(--cp-muted);
+  line-height: 1.6;
+}
+
+.cp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.cp-stat {
+  padding: 20px;
+  border: 1px solid var(--cp-border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.cp-stat span {
+  display: block;
+  color: var(--cp-muted);
+  font-size: 13px;
+}
+
+.cp-stat strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 29px;
+}
+
+.cp-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(350px, 0.8fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.cp-map-panel,
+.cp-list-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--cp-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(19, 43, 70, 0.04);
+}
+
+.cp-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.cp-panel-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.cp-panel-heading p {
+  margin: 6px 0 0;
+  color: var(--cp-muted);
+  font-size: 12px;
+}
+
+.cp-live-label {
+  padding: 7px 9px;
+  border-radius: 20px;
+  background: #e8f8f4;
+  color: #087e70;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+#issueMap {
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e8eef3;
+  z-index: 1;
+}
+
+.cp-map-note {
+  margin: 10px 0 0;
+  color: var(--cp-muted);
+  font-size: 11px;
+}
+
+.cp-input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--cp-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cp-navy);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.cp-input:focus {
+  border-color: var(--cp-blue);
+  box-shadow: 0 0 0 3px rgba(36, 99, 235, 0.1);
+}
+
+.cp-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.cp-sort-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 19px 0 12px;
+  color: var(--cp-muted);
+  font-size: 12px;
+}
+
+.cp-sort {
+  max-width: 130px;
+  padding: 7px;
+  border: 1px solid var(--cp-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cp-issue-list {
+  display: grid;
+  gap: 12px;
+}
+
+.cp-issue-card {
+  padding: 15px;
+  border: 1px solid var(--cp-border);
+  border-radius: 13px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.cp-issue-card:hover {
+  border-color: #b8c9e6;
+  transform: translateY(-1px);
+}
+
+.cp-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cp-category {
+  color: var(--cp-blue);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cp-issue-card h3 {
+  margin: 7px 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.cp-issue-card p {
+  color: var(--cp-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cp-status {
+  flex-shrink: 0;
+  padding: 6px 8px;
+  border-radius: 20px;
+  background: #edf2f8;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cp-status.resolved {
+  background: #e3f8eb;
+  color: #167344;
+}
+
+.cp-status.in-progress,
+.cp-status.assigned {
+  background: #fff3d7;
+  color: #895900;
+}
+
+.cp-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.cp-vote-btn,
+.cp-locate-btn {
+  padding: 9px 12px;
+  border: 1px solid var(--cp-border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--cp-navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cp-vote-btn {
+  border-color: #b9c9ff;
+  color: var(--cp-blue);
+}
+
+.cp-vote-btn.voted {
+  border-color: var(--cp-blue);
+  background: #eaf0ff;
+}
+
+.cp-vote-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cp-locate-btn {
+  color: var(--cp-muted);
+  font-size: 12px;
+}
+
+.cp-empty {
+  padding: 24px 12px;
+  color: var(--cp-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .cp-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  #issueMap {
+    height: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cp-topbar {
+    flex-wrap: wrap;
+  }
+
+  .cp-top-label {
+    display: none;
+  }
+
+  .cp-main {
+    padding: 22px 4%;
+  }
+
+  .cp-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cp-map-panel,
+  .cp-list-panel {
+    padding: 13px;
+  }
+
+  #issueMap {
+    height: 340px;
+  }
+
+  .cp-filters {
+    grid-template-columns: 1fr;
+  }
+}

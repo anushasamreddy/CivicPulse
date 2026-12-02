@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CivicPulse | Department Complaints</title><link rel="stylesheet" href="operations.css"></head>
+<body>
+<header class="top"><a class="brand" href="index.html">Civic<span>Pulse</span></a><div><span>ADMIN · DEPARTMENT COMPLAINTS</span><button id="logout" class="ghost">Log out</button></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow" id="deptEyebrow">DEPARTMENT OPERATIONS</p><h1 id="heading">Department · Command Center</h1><p>Review complaints for this department, choose a matching officer, and assign each job.</p><a class="clear-filter" href="admin-dashboard.html">← Back to Admin</a></div><button class="primary" id="refresh">Refresh data ↻</button></section>
+<section class="stats" id="stats"></section>
+<section class="panel"><div class="panel-head"><div><h2 id="queueTitle">Department complaint queue</h2><p>Only complaints routed to the selected department are shown.</p></div><input id="search" placeholder="Search complaints…"></div><div id="message" role="status"></div><div id="complaints" class="complaints"><p>Loading complaints…</p></div></section>
+</main><script src="department-dashboard.js"></script></body></html>

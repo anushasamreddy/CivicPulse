@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicPulse | Report an Issue</title>
+
+  <link rel="stylesheet" href="report-issue.css">
+
+  <!-- Leaflet map styles -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="dashboard.html">🌐 CivicPulse</a>
+    <a class="back-link" href="dashboard.html">← Back to Dashboard</a>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      <span class="tag">CITIZEN PORTAL</span>
+      <h1>Report a Community Issue</h1>
+      <p>
+        Tell us about a problem in your neighbourhood so the
+        relevant department can address it.
+      </p>
+    </div>
+
+    <form id="issueForm">
+      <h2>Issue Details</h2>
+      <p class="form-subtitle">Fields marked * are required.</p>
+
+      <label for="title">Issue Title *</label>
+      <input
+        id="title"
+        name="title"
+        maxlength="150"
+        placeholder="e.g. Large pothole near the bus stop"
+        required
+      >
+<label for="description">Description *</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="5"
+        placeholder="Describe the problem and how it affects people."
+        required
+      ></textarea>
+
+      <label for="address">Issue Address *</label>
+      <input
+        id="address"
+        name="address"
+        maxlength="255"
+        placeholder="Enter the street, area or landmark"
+        required
+      >
+
+      <!-- NEW: Clickable issue location map -->
+      <div class="location-picker">
+        <h3>Select Exact Location</h3>
+        <p>
+          Click on the map where the issue is located.
+          A marker will show your selected location.
+        </p>
+
+        <div id="reportMap"></div>
+
+        <p id="locationSelection" role="status" aria-live="polite">
+          No map location selected yet.
+        </p>
+
+        <input type="hidden" id="latitude" name="latitude">
+        <input type="hidden" id="longitude" name="longitude">
+      </div>
+
+      <label for="photo">Issue Photo (optional)</label>
+      <input
+        id="photo"
+        name="photo"
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+      >
+      <p class="hint">
+        Choose a JPG, PNG or WebP image if available. Maximum 5 MB.
+      </p>
+
+      <button id="submitBtn" type="submit">Submit Issue</button>
+      <p id="formMessage" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <!-- Load the map library before your JavaScript -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="report-issue.js"></script>
+</body>
+</html>
